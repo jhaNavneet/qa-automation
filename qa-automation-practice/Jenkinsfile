@@ -1,0 +1,29 @@
+// Optional: use this later for a "Pipeline" job (Pipeline script from SCM).
+// Change the Maven and Java paths to match your computer.
+pipeline {
+    agent any
+
+    environment {
+        JAVA_HOME = 'C:\\Program Files\\Java\\jdk-17'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Test') {
+            steps {
+                bat '"C:\\apache-maven-3.9.9\\bin\\mvn.cmd" clean test'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit 'target/surefire-reports/*.xml'
+            archiveArtifacts artifacts: 'target/screenshots/*.png', allowEmptyArchive: true
+        }
+    }
+}

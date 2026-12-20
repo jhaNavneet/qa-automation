@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Student Manager Automation">
+    <test name="API tests">
+        <classes>
+            <class name="api.StudentApiTest"/>
+        </classes>
+    </test>
+    <test name="UI tests">
+        <classes>
+            <class name="ui.LoginUiTest"/>
+            <class name="ui.StudentUiTest"/>
+        </classes>
+    </test>
+</suite>

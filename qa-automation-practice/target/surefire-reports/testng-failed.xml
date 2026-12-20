@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Student Manager Automation]" guice-stage="DEVELOPMENT" verbose="0">
+  <test thread-count="5" name="API tests(failed)" verbose="0">
+    <classes>
+      <class name="api.StudentApiTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="unknownStudentReturns404"/>
+          <include name="loginWithWrongPasswordReturns401"/>
+          <include name="healthCheckReturnsOk"/>
+          <include name="statsReturnsCounts"/>
+          <include name="duplicateEmailReturns409"/>
+          <include name="createUpdateDeleteLifecycle"/>
+          <include name="invalidStudentReturns400"/>
+          <include name="listWithoutTokenReturns401"/>
+          <include name="listStudentsContainsStartingData"/>
+        </methods>
+      </class> <!-- api.StudentApiTest -->
+    </classes>
+  </test> <!-- API tests(failed) -->
+  <test thread-count="5" name="UI tests(failed)" verbose="0">
+    <classes>
+      <class name="ui.LoginUiTest">
+        <methods>
+          <include name="wrongPasswordShowsError"/>
+          <include name="validLoginShowsDashboard"/>
+          <include name="resetData"/>
+          <include name="startBrowser"/>
+          <include name="emptyCredentialsShowError"/>
+          <include name="closeBrowser"/>
+          <include name="loginPageIsDisplayed"/>
+          <include name="logoutReturnsToLoginPage"/>
+        </methods>
+      </class> <!-- ui.LoginUiTest -->
+      <class name="ui.StudentUiTest">
+        <methods>
+          <include name="invalidStudentShowsFormError"/>
+          <include name="startingStudentsAreListed"/>
+          <include name="searchFiltersTable"/>
+          <include name="resetData"/>
+          <include name="startBrowser"/>
+          <include name="closeBrowser"/>
+          <include name="addAndDeleteStudent"/>
+        </methods>
+      </class> <!-- ui.StudentUiTest -->
+    </classes>
+  </test> <!-- UI tests(failed) -->
+</suite> <!-- Failed suite [Student Manager Automation] -->

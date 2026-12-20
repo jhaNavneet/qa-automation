@@ -1,0 +1,8 @@
+ui\LoginUiTest.class
+pages\LoginPage.class
+ui\StudentUiTest.class
+utils\ApiHelper.class
+api\StudentApiTest.class
+pages\DashboardPage.class
+utils\Config.class
+ui\BaseUiTest.class
